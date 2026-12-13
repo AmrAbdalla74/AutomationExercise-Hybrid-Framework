@@ -1,8 +1,6 @@
 package com.automationexercise.api.endpoints;
 
-import com.automationexercise.api.Routes;
 import com.automationexercise.api.base.BaseApi;
-import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
 import static io.restassured.RestAssured.given;

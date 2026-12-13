@@ -1,4 +1,4 @@
-package com.automationexercise.api;
+package com.automationexercise.api.endpoints;
 
 public final class Routes {
 
