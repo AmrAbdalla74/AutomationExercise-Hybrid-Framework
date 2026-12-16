@@ -1,27 +1,42 @@
 package com.automationexercise.api;
 
+import com.automationexercise.api.DataFactory.UserDataFactory;
 import com.automationexercise.api.endpoints.UserEndpoints;
+import com.automationexercise.api.pojo.User;
 import com.automationexercise.config.ConfigReader;
+import com.automationexercise.ui.pages.LoginPage;
 import io.restassured.response.Response;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 public class UserApiTest {
 
+    private User user;
+
+    @BeforeMethod
+    public void createUserBeforeTest(){
+        user = UserDataFactory.createRandomUser();
+        Response response = UserEndpoints.createAccount(user);
+    }
     @Test(
             testName="API 7: POST To Verify Login with valid details",
             description = "Verify that a user can successfully log in using valid email and password."
     )
     public void verifyLoginWithValidData(){
         Response response =
-                UserEndpoints.verifyLogin(ConfigReader.get("test.email"),ConfigReader.get("test.password"));
-
+                UserEndpoints.verifyLogin(user.getEmail(), user.getPassword());
         Assert.assertEquals(response.getStatusCode(),200,"Unexpected HTTP status code");
         Assert.assertEquals(response.jsonPath().getInt("responseCode"),200, "Unexpected responseCode");
         Assert.assertEquals(
                 response.jsonPath().getString("message"),
                 "User exists!",
                 "Unexpected response message for valid login");
+    }
+    @AfterMethod(alwaysRun = true)
+    public void cleanUp() {
+        UserEndpoints.deleteAccount(user.getEmail(), user.getPassword());
     }
 
     @Test(
