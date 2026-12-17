@@ -8,7 +8,7 @@ import com.automationexercise.ui.base.BaseTest;
 import com.automationexercise.ui.pages.LoginPage;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
-import jdk.jfr.Description;
+import io.qameta.allure.Description;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -26,6 +26,11 @@ public class LoginTest extends BaseTest {
 
         user = UserDataFactory.createRandomUser();
         Response response = UserEndpoints.createAccount(user);
+        Assert.assertEquals(
+                response.getStatusCode(),
+                200,
+                "Unexpected HTTP status while creating test account"
+        );
 
         loginPage = new LoginPage(driver);
         loginPage.openLoginSignupPage();
@@ -47,13 +52,6 @@ public class LoginTest extends BaseTest {
                     user.getName(),
                     "Logged in username doesn't match"
             );
-            UserEndpoints.deleteAccount(
-                    user.getEmail(),
-                    user.getPassword());
-    }
-    @AfterMethod(alwaysRun = true)
-    public void cleanUp() {
-        UserEndpoints.deleteAccount(user.getEmail(), user.getPassword());
     }
 
     @Test(
@@ -80,13 +78,20 @@ public class LoginTest extends BaseTest {
     @Description("Verify that a logged-in user can successfully log out of the application.")
     public void logoutAfterSuccessfulLogin(){
         loginPage.login(
-                ConfigReader.get("test.email"),
-                ConfigReader.get("test.password")
+                user.getEmail(),
+                user.getPassword()
         );
         loginPage.logout();
         Assert.assertTrue(
                 loginPage.isLoginPageDisplayed(),
                 "User was not redirected to Login page after logout"
         );
+    }
+
+    @AfterMethod(alwaysRun = true)
+    public void cleanUp() {
+        if (user != null) {
+            UserEndpoints.deleteAccount(user.getEmail(), user.getPassword());
+        }
     }
 }

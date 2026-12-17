@@ -86,4 +86,6 @@ public class SignupPage extends BasePage{
         return isDisplayed(accountCreatedHeading);
     }
 
+
+
 }

@@ -1,0 +1,61 @@
+package com.automationexercise.ui.pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class ProductsPage extends BasePage {
+
+    private final By allProductsHeading         = By.xpath("//h2[normalize-space()='All Products']");
+    private final By productCards               = By.cssSelector(".features_items .product-image-wrapper");
+    private final By firstViewProductLink       = By.cssSelector(".features_items .product-image-wrapper a[href*='/product_details/']");
+    private final By searchInput                = By.cssSelector("input#search_product");
+    private final By searchButton               = By.cssSelector("button#submit_search");
+    private final By searchedProductsHeading    = By.xpath("//h2[normalize-space()='Searched Products']");
+    private final By productNames               = By.cssSelector(".features_items .productinfo p");
+
+
+    public ProductsPage(WebDriver driver) {
+        super(driver);
+    }
+
+    public boolean isAllProductsPageVisible() {
+        return isDisplayed(allProductsHeading);
+    }
+
+    public boolean areProductsVisible() {
+        return !waits.waitForElementsMoreThan(productCards, 0).isEmpty();
+    }
+
+    public ProductDetailsPage openFirstProduct() {
+        click(firstViewProductLink);
+        return new ProductDetailsPage(driver);
+    }
+
+    public ProductsPage searchProduct(String productName) {
+        send(searchInput, productName);
+        click(searchButton);
+        return this;
+    }
+
+    public boolean isSearchedProductsHeadingVisible() {
+        return isDisplayed(searchedProductsHeading);
+    }
+
+    public List<String> getVisibleProductNames() {
+        return waits.waitForElementsMoreThan(productNames, 0)
+                .stream()
+                .filter(WebElement::isDisplayed)
+                .map(WebElement::getText)
+                .map(String::trim)
+                .filter(name -> !name.isEmpty())
+                .collect(Collectors.toList());
+    }
+
+    public boolean areSearchResultsVisible() {
+        return !getVisibleProductNames().isEmpty();
+    }
+}

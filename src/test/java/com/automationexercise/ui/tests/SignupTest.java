@@ -1,13 +1,15 @@
 package com.automationexercise.ui.tests;
 
 import com.automationexercise.api.DataFactory.UserDataFactory;
+import com.automationexercise.api.endpoints.UserEndpoints;
 import com.automationexercise.api.pojo.User;
 import com.automationexercise.ui.base.BaseTest;
 import com.automationexercise.ui.pages.HomePage;
 import com.automationexercise.ui.pages.LoginPage;
 import com.automationexercise.ui.pages.SignupPage;
 import io.qameta.allure.Story;
-import jdk.jfr.Description;
+import io.restassured.response.Response;
+import io.qameta.allure.Description;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -20,7 +22,7 @@ public class SignupTest extends BaseTest {
     private User user;
 
     @BeforeMethod
-    public void initPage(){
+    public void initPage() {
         homePage = new HomePage(driver);
         loginPage = new LoginPage(driver);
         user = UserDataFactory.createRandomUser();
@@ -46,13 +48,17 @@ public class SignupTest extends BaseTest {
                 user.getName(),
                 user.getEmail()
         );
-        Assert.assertTrue(signupPage.isEnterAccountInformationVisible());
-
+        Assert.assertTrue(
+                signupPage.isEnterAccountInformationVisible(),
+                "'ENTER ACCOUNT INFORMATION' is not visible"
+        );
         signupPage
                 .fillAccountInformation(user)
                 .createAccount();
-        Assert.assertTrue(signupPage.isAccountCreatedVisible());
-
+        Assert.assertTrue(
+                signupPage.isAccountCreatedVisible(),
+                "'ACCOUNT CREATED!' is not visible"
+        );
         homePage.clickContinue();
         Assert.assertEquals(
                 homePage.getLoggedInUsername(),
@@ -66,6 +72,35 @@ public class SignupTest extends BaseTest {
                 "'ACCOUNT DELETED!' is not visible"
         );
         homePage.clickContinue();
-        Assert.assertTrue(homePage.isHomePageVisible());
+        Assert.assertTrue(
+                homePage.isHomePageVisible(),
+                "Home page did not appear after clicking Continue"
+        );
+    }
+
+
+    @Test(
+            description = "Test Case 5: Register User with Existing Email"
+    )
+    @Story("User Registration")
+    @Description("Verify that the system prevents registration when using an email address that is already registered.")
+    public void registerUserWithExistingEmail() {
+        try {
+            Response response = UserEndpoints.createAccount(user);
+
+            Assert.assertEquals(
+                    response.jsonPath().getInt("responseCode"),
+                    201,
+                    "Failed to create test account"
+            );
+            loginPage.startSignup(user.getName(), user.getEmail());
+
+            Assert.assertTrue(
+                    loginPage.isEmailAlreadyExistsMessageVisible(),
+                    "Existing email error message is not visible"
+            );
+        } finally {
+            UserEndpoints.deleteAccount(user.getEmail(), user.getPassword());
+        }
     }
 }

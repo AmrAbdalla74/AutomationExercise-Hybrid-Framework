@@ -13,7 +13,9 @@ public class HomePage extends BasePage {
     private final By loggedInUsername       = By.xpath("//a[contains(., 'Logged in as')]/b");
     private final By deleteAccountButton    = By.cssSelector("a[href='/delete_account']");
     private final By accountDeletedHeading  = By.cssSelector("h2[data-qa='account-deleted']");
-
+    private final By contactUsLink          = By.cssSelector("a[href='/contact_us']");
+    private final By testCasesLink          = By.cssSelector("a[href='/test_cases']");
+    private final By productsLink           = By.cssSelector("a[href='/products']");
 
 
     public boolean isHomePageVisible() {
@@ -36,4 +38,19 @@ public class HomePage extends BasePage {
     public boolean isAccountDeletedVisible() {
         return isDisplayed(accountDeletedHeading);
     }
+
+    public ContactUsPage openContactUsPage() {
+        click(contactUsLink);
+        return new ContactUsPage(driver);
+    }
+    public TestCasesPage openTestCasesPage() {
+        click(testCasesLink);
+        return new TestCasesPage(driver);
+    }
+
+    public ProductsPage openProductsPage() {
+        click(productsLink);
+        return new ProductsPage(driver);
+    }
+
 }

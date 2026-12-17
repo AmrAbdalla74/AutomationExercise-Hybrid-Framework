@@ -11,19 +11,21 @@ public class LoginPage extends BasePage{
     }
 
 
-    private final By loginSignupLink     = By.cssSelector("a[href='/login']");
-    private final By loginHeading        = By.xpath("//h2[contains(text(),'Login to your account')]");
+    private final By loginSignupLink           = By.cssSelector("a[href='/login']");
+    private final By loginHeading              = By.xpath("//h2[contains(text(),'Login to your account')]");
     // Login Locators
-    private final By loginEmailField     = By.cssSelector("input[data-qa='login-email']");
-    private final By loginPasswordField  = By.cssSelector("input[data-qa='login-password']");
-    private final By loginButton         = By.cssSelector("button[data-qa='login-button']");
-    private final By loggedInUsername    = By.xpath("//a[contains(.,'Logged in as')]/b");
-    private final By loginErrorMessage   = By.xpath("//p[contains(text(),'Your email or password is incorrect!')]");
-    private final By logoutButton        = By.cssSelector("a[href='/logout']");
-    private final By signupNameField     = By.cssSelector("input[data-qa='signup-name']");
-    private final By signupEmailField    = By.cssSelector("input[data-qa='signup-email']");
-    private final By signupButton        = By.cssSelector("button[data-qa='signup-button']");
-    private final By newUserSignupHeading= By.cssSelector(".signup-form h2");
+    private final By loginEmailField           = By.cssSelector("input[data-qa='login-email']");
+    private final By loginPasswordField        = By.cssSelector("input[data-qa='login-password']");
+    private final By loginButton               = By.cssSelector("button[data-qa='login-button']");
+    private final By loggedInUsername          = By.xpath("//a[contains(.,'Logged in as')]/b");
+    private final By loginErrorMessage         = By.xpath("//p[contains(text(),'Your email or password is incorrect!')]");
+    private final By logoutButton              = By.cssSelector("a[href='/logout']");
+    private final By signupNameField           = By.cssSelector("input[data-qa='signup-name']");
+    private final By signupEmailField          = By.cssSelector("input[data-qa='signup-email']");
+    private final By signupButton              = By.cssSelector("button[data-qa='signup-button']");
+    private final By newUserSignupHeading      = By.cssSelector(".signup-form h2");
+    private final By emailAlreadyExistsMessage = By.xpath("//p[normalize-space()='Email Address already exist!']");
+
 
 
 
@@ -61,6 +63,10 @@ public class LoginPage extends BasePage{
         send(signupEmailField, email);
         click(signupButton);
         return new SignupPage(driver);
+    }
+
+    public boolean isEmailAlreadyExistsMessageVisible(){
+        return isDisplayed(emailAlreadyExistsMessage);
     }
 
     public String getLoggedInUsername(){return getText(loggedInUsername);}
