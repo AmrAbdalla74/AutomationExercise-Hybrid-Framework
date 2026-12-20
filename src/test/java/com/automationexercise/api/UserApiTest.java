@@ -5,6 +5,7 @@ import com.automationexercise.api.endpoints.UserEndpoints;
 import com.automationexercise.api.pojo.User;
 import com.automationexercise.config.ConfigReader;
 import com.automationexercise.ui.pages.LoginPage;
+import io.qameta.allure.Description;
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
@@ -20,10 +21,9 @@ public class UserApiTest {
         user = UserDataFactory.createRandomUser();
         Response response = UserEndpoints.createAccount(user);
     }
-    @Test(
-            testName="API 7: POST To Verify Login with valid details",
-            description = "Verify that a user can successfully log in using valid email and password."
-    )
+
+    @Test(description = "API 7: POST To Verify Login with valid details")
+    @Description("Verify that a user can log in using valid email and password.")
     public void verifyLoginWithValidData(){
         Response response =
                 UserEndpoints.verifyLogin(user.getEmail(), user.getPassword());
@@ -39,10 +39,8 @@ public class UserApiTest {
         UserEndpoints.deleteAccount(user.getEmail(), user.getPassword());
     }
 
-    @Test(
-            testName="API 8: POST To Verify Login without email parameter",
-            description = "Verify that login is rejected with responseCode 400 when email is missing"
-    )
+    @Test(description = "API 8: POST To Verify Login without email parameter")
+    @Description("Verify that login is rejected with responseCode 400 when email is missing.")
     public void verifyLoginWithoutEmailParameter(){
         Response response =
                 UserEndpoints.verifyLoginWithoutEmail(ConfigReader.get("test.password"));
@@ -55,10 +53,8 @@ public class UserApiTest {
                 "Unexpected response message when email parameter is missing");
     }
 
-    @Test(
-            testName="API 9: DELETE To Verify Login",
-            description = "Verify that the API handles a DELETE request to the login endpoint with the expected response."
-    )
+    @Test(description = "API 9: DELETE To Verify Login")
+    @Description("Verify the expected response to DELETE on the login endpoint.")
     public void verifyLoginUsingDeleteMethod(){
         Response response = UserEndpoints.deleteVerifyLogin();
 
@@ -71,10 +67,8 @@ public class UserApiTest {
     }
 
 
-    @Test(
-            testName = "API 10: POST To Verify Login with invalid details",
-            description = "Verify that login fails when invalid email or password credentials are provided."
-    )
+    @Test(description = "API 10: POST To Verify Login with invalid details")
+    @Description("Verify that login fails with invalid email or password.")
     public void verifyLoginWithInvalidData(){
         Response response =
                 UserEndpoints.verifyLogin("notfound@example.com", "wrong-password");

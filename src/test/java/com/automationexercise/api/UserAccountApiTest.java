@@ -3,6 +3,7 @@ package com.automationexercise.api;
 import com.automationexercise.api.DataFactory.UserDataFactory;
 import com.automationexercise.api.endpoints.UserEndpoints;
 import com.automationexercise.api.pojo.User;
+import io.qameta.allure.Description;
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -35,10 +36,8 @@ public class UserAccountApiTest {
         );
     }
 
-    @Test(
-            testName = "API 11: POST To Create/Register User Account",
-            description = "Verify that a new user account can be successfully created using valid registration details."
-    )
+    @Test(description = "API 11: POST To Create/Register User Account")
+    @Description("Verify that a new user account can be created with valid details.")
     public void createUserAccount() {
 
         User userPayload = UserDataFactory.createRandomUser();
@@ -57,10 +56,8 @@ public class UserAccountApiTest {
     }
 
 
-    @Test(
-            testName = "API 12: DELETE METHOD To Delete User Account",
-            description = "Verify that an existing user account can be successfully deleted using valid email and password."
-    )
+    @Test(description = "API 12: DELETE METHOD To Delete User Account")
+    @Description("Verify that an existing user account can be deleted with valid credentials.")
     public void deleteUserAccount() {
 
         User userPayload = createTestUser();
@@ -79,10 +76,9 @@ public class UserAccountApiTest {
                 "Unexpected response message when deleting a user account");
     }
 
-    @Test(
-            testName = "API 13: PUT METHOD To Update User Account",
-            description = "Verify that an existing user account can be successfully updated using valid user details."
-    )
+
+    @Test(description = "API 13: PUT METHOD To Update User Account")
+    @Description("Verify that an existing user account can be updated with valid details.")
     public void updateUserAccount() {
 
         User userPayload = createTestUser();
@@ -111,10 +107,8 @@ public class UserAccountApiTest {
         }
     }
 
-    @Test(
-            testName = "API 14: GET user account detail by email",
-            description = "Verify that user account details can be successfully retrieved using a valid email address."
-    )
+    @Test(description = "API 14: GET user account detail by email")
+    @Description("Verify that user details can be retrieved using a valid email address.")
     public void getUserAccountDetailByEmail() {
 
         User userPayload = createTestUser();
