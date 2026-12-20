@@ -18,6 +18,7 @@ public class CartPage extends BasePage {
     private final By cartRows                   = By.cssSelector("#cart_info_table tbody tr");
     private final By proceedToCheckoutButton    = By.cssSelector("a.check_out");
     private final By registerLoginButton        = By.cssSelector("#checkoutModal a[href='/login']");
+    private final By removeButtons              = By.cssSelector("a.cart_quantity_delete");
 
     public SubscriptionComponent subscription() {
         return subscription;
@@ -59,5 +60,15 @@ public class CartPage extends BasePage {
     public LoginPage clickRegisterLogin() {
         click(registerLoginButton);
         return new LoginPage(driver);
+    }
+
+    public CartPage removeProduct(int index) {
+        List<WebElement> rows = getCartRows();
+        WebElement row = rows.get(index);
+
+        row.findElement(By.cssSelector("a.cart_quantity_delete")).click();
+        waits.waitForInvisibility(row);
+
+        return this;
     }
 }

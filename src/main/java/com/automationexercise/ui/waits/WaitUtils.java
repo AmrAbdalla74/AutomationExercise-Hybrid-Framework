@@ -30,4 +30,8 @@ public class WaitUtils {
     public List<WebElement> waitForElementsMoreThan(By locator, int count) {
         return wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(locator, count));
     }
+
+    public boolean waitForInvisibility(WebElement element) {
+        return wait.until(ExpectedConditions.invisibilityOf(element));
+    }
 }
