@@ -43,7 +43,7 @@ public class UserApiTest {
     @Description("Verify that login is rejected with responseCode 400 when email is missing.")
     public void verifyLoginWithoutEmailParameter(){
         Response response =
-                UserEndpoints.verifyLoginWithoutEmail(ConfigReader.get("test.password"));
+                UserEndpoints.verifyLoginWithoutEmail(ConfigReader.get("test.email"));
 
         Assert.assertEquals(response.getStatusCode(),200,"Unexpected HTTP status code");
         Assert.assertEquals(response.jsonPath().getInt("responseCode"),400, "Unexpected responseCode");

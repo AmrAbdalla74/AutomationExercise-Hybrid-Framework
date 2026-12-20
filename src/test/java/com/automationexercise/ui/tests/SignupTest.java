@@ -71,10 +71,14 @@ public class SignupTest extends BaseTest {
                 homePage.isAccountDeletedVisible(),
                 "'ACCOUNT DELETED!' is not visible"
         );
+
         homePage.clickContinue();
         Assert.assertTrue(
                 homePage.isHomePageVisible(),
-                "Home page did not appear after clicking Continue"
+                "Home page did not appear after clicking Continue. URL: "
+                        + driver.getCurrentUrl()
+                        + ", title: "
+                        + driver.getTitle()
         );
     }
 
