@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class CartPage extends BasePage {
     private final SubscriptionComponent subscription;
@@ -70,5 +71,14 @@ public class CartPage extends BasePage {
         waits.waitForInvisibility(row);
 
         return this;
+    }
+
+    public List<String> getProductNames() {
+        return getCartRows()
+                .stream()
+                .map(row -> row.findElement(
+                        By.cssSelector(".cart_description h4 a")
+                ).getText().trim())
+                .collect(Collectors.toList());
     }
 }

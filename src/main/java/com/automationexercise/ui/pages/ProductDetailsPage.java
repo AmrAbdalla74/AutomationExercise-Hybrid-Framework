@@ -16,6 +16,13 @@ public class ProductDetailsPage extends BasePage {
     private final By addToCartButton    = By.cssSelector("button.cart");
     private final By viewCartButton     = By.cssSelector("#cartModal a[href='/view_cart']");
 
+    private final By reviewNameField        = By.cssSelector("input#name");
+    private final By reviewEmailField       = By.cssSelector("input#email");
+    private final By reviewTextArea         = By.cssSelector("textarea#review");
+    private final By submitReviewButton     = By.cssSelector("button#button-review");
+    private final By reviewSuccessMessage   = By.xpath("//*[normalize-space()='Thank you for your review.']");
+    private final By writeReviewTab         = By.cssSelector("a[href='#reviews'][data-toggle='tab']");
+
 
 
     public ProductDetailsPage(WebDriver driver) {
@@ -69,5 +76,29 @@ public class ProductDetailsPage extends BasePage {
     public CartPage viewCart() {
         click(viewCartButton);
         return new CartPage(driver);
+    }
+
+    public boolean isWriteYourReviewVisible() {
+        return isDisplayed(writeReviewTab);
+    }
+
+    public ProductDetailsPage fillReviewForm(
+            String name,
+            String email,
+            String review
+    ) {
+        send(reviewNameField, name);
+        send(reviewEmailField, email);
+        send(reviewTextArea, review);
+        return this;
+    }
+
+    public ProductDetailsPage submitReview() {
+        click(submitReviewButton);
+        return this;
+    }
+
+    public String getReviewSuccessMessage() {
+        return getText(reviewSuccessMessage);
     }
 }

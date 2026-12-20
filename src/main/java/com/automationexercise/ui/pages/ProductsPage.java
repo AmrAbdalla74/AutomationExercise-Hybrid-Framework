@@ -98,4 +98,11 @@ public class ProductsPage extends BasePage {
     public BrandsSidebarComponent brands() {
         return brands;
     }
+
+    public ProductsPage addProductsToCart(int count) {
+        for (int i = 0; i < count; i++) {
+            addProductToCart(i).continueShopping();
+        }
+        return this;
+    }
 }
