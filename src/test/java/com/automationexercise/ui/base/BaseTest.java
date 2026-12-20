@@ -1,11 +1,15 @@
 package com.automationexercise.ui.base;
 
 import com.automationexercise.config.ConfigReader;
+import com.automationexercise.listeners.ScreenshotListener;
 import com.automationexercise.ui.driver.DriverFactory;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 
+
+@Listeners(ScreenshotListener.class)
 public class BaseTest {
 
     protected WebDriver driver;
@@ -22,5 +26,9 @@ public class BaseTest {
         if (driver != null) {
             driver.quit();
         }
+    }
+
+    public WebDriver getDriver() {
+        return driver;
     }
 }
