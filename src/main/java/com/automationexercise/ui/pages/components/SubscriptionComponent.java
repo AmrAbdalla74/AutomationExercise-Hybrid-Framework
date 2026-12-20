@@ -51,4 +51,14 @@ public class SubscriptionComponent {
     public boolean isSubscriptionSuccessful() {
         return waits.waitForVisible(successMessage).isDisplayed();
     }
+
+    public boolean isSubscriptionInViewport() {
+        WebElement element = waits.waitForVisible(subscriptionHeading);
+
+        return (Boolean) ((JavascriptExecutor) driver).executeScript(
+                "const r = arguments[0].getBoundingClientRect();" +
+                        "return r.top >= 0 && r.bottom <= window.innerHeight;",
+                element
+        );
+    }
 }

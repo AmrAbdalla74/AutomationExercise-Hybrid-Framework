@@ -34,4 +34,12 @@ public class WaitUtils {
     public boolean waitForInvisibility(WebElement element) {
         return wait.until(ExpectedConditions.invisibilityOf(element));
     }
+
+    public void waitForScrollToTop() {
+        wait.until(driver ->
+                ((Number) ((org.openqa.selenium.JavascriptExecutor) driver)
+                        .executeScript("return window.pageYOffset"))
+                        .longValue() == 0
+        );
+    }
 }

@@ -1,25 +1,33 @@
 package com.automationexercise.ui.pages;
 
 import com.automationexercise.ui.pages.components.CategorySidebarComponent;
+import com.automationexercise.ui.pages.components.RecommendedItemsComponent;
 import com.automationexercise.ui.pages.components.SubscriptionComponent;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 
 public class HomePage extends BasePage {
 
     private final SubscriptionComponent subscription;
     private final CategorySidebarComponent categories;
+    private final RecommendedItemsComponent recommendedItems;
 
     public HomePage(WebDriver driver) {
         super(driver);
         this.subscription = new SubscriptionComponent(driver);
         this.categories = new CategorySidebarComponent(driver);
+        this.recommendedItems = new RecommendedItemsComponent(driver);
     }
     public CategorySidebarComponent categories() {
         return categories;
     }
     public SubscriptionComponent subscription() {
         return subscription;
+    }
+    public RecommendedItemsComponent recommendedItems() {
+        return recommendedItems;
     }
 
     private final By continueButton         = By.cssSelector("a[data-qa='continue-button']");
@@ -31,6 +39,8 @@ public class HomePage extends BasePage {
     private final By productsLink           = By.cssSelector("a[href='/products']");
     private final By cartLink               = By.cssSelector("a[href='/view_cart']");
     private final By firstViewProductLink   = By.cssSelector(".features_items .product-image-wrapper a[href*='/product_details/']");
+    private final By scrollUpArrow          = By.cssSelector("#scrollUp");
+    private final By heroText               = By.xpath("//*[normalize-space()='Full-Fledged practice website for Automation Engineers']");
 
 
     public boolean isHomePageVisible() {
@@ -78,4 +88,28 @@ public class HomePage extends BasePage {
         return new ProductDetailsPage(driver);
     }
 
+    public void scrollToBottom() {
+        ((JavascriptExecutor) driver).executeScript(
+                "window.scrollTo(0, document.body.scrollHeight)"
+        );
+    }
+
+    public void scrollToTop() {
+        ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, 0)");
+    }
+
+    public void clickScrollUpArrow() {
+        click(scrollUpArrow);
+        waits.waitForScrollToTop();
+    }
+
+    public boolean isHeroTextInViewport() {
+        WebElement element = waits.waitForVisible(heroText);
+
+        return (Boolean) ((JavascriptExecutor) driver).executeScript(
+                "const r = arguments[0].getBoundingClientRect();" +
+                        "return r.top >= 0 && r.bottom <= window.innerHeight;",
+                element
+        );
+    }
 }

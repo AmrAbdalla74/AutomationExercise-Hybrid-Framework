@@ -13,6 +13,8 @@ public class CheckoutPage extends BasePage {
     private final By commentField       = By.cssSelector("textarea[name='message']");
     private final By placeOrderButton   = By.cssSelector("a[href='/payment']");
     private final By orderProductNames  = By.cssSelector("#cart_info td.cart_description h4 a");
+    private final By billingAddress     = By.cssSelector("#address_invoice");
+
 
     public CheckoutPage(WebDriver driver) {
         super(driver);
@@ -42,5 +44,9 @@ public class CheckoutPage extends BasePage {
     public PaymentPage clickPlaceOrder() {
         click(placeOrderButton);
         return new PaymentPage(driver);
+    }
+
+    public String getBillingAddress() {
+        return getText(billingAddress);
     }
 }
