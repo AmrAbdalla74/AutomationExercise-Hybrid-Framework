@@ -1,5 +1,6 @@
 package com.automationexercise.ui.pages;
 
+import com.automationexercise.ui.pages.components.BrandsSidebarComponent;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -10,6 +11,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class ProductsPage extends BasePage {
+    private final BrandsSidebarComponent brands;
+
 
     private final By allProductsHeading         = By.xpath("//h2[normalize-space()='All Products']");
     private final By productCards               = By.cssSelector(".features_items .product-image-wrapper");
@@ -24,6 +27,7 @@ public class ProductsPage extends BasePage {
 
     public ProductsPage(WebDriver driver) {
         super(driver);
+        this.brands = new BrandsSidebarComponent(driver);
     }
 
     public boolean isAllProductsPageVisible() {
@@ -90,5 +94,8 @@ public class ProductsPage extends BasePage {
     public CartPage viewCart() {
         click(viewCartButton);
         return new CartPage(driver);
+    }
+    public BrandsSidebarComponent brands() {
+        return brands;
     }
 }

@@ -1,15 +1,22 @@
 package com.automationexercise.ui.pages;
 
+import com.automationexercise.ui.pages.components.CategorySidebarComponent;
 import com.automationexercise.ui.pages.components.SubscriptionComponent;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class HomePage extends BasePage {
+
     private final SubscriptionComponent subscription;
+    private final CategorySidebarComponent categories;
 
     public HomePage(WebDriver driver) {
         super(driver);
         this.subscription = new SubscriptionComponent(driver);
+        this.categories = new CategorySidebarComponent(driver);
+    }
+    public CategorySidebarComponent categories() {
+        return categories;
     }
     public SubscriptionComponent subscription() {
         return subscription;
