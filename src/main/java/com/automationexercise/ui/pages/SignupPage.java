@@ -31,6 +31,7 @@ public class SignupPage extends BasePage{
     private final By specialOffersCheckbox     = By.cssSelector("input#optin");
     private final By accountInformationHeading = By.xpath("//b[text()='Enter Account Information']");
     private final By accountCreatedHeading     = By.cssSelector("h2[data-qa='account-created']");
+    private final By continueButton            = By.cssSelector("a[data-qa='continue-button']");
 
 
 
@@ -86,6 +87,7 @@ public class SignupPage extends BasePage{
         return isDisplayed(accountCreatedHeading);
     }
 
-
-
+    public void clickContinue() {
+        click(continueButton);
+    }
 }

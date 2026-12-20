@@ -1,12 +1,18 @@
 package com.automationexercise.ui.pages;
 
+import com.automationexercise.ui.pages.components.SubscriptionComponent;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class HomePage extends BasePage {
+    private final SubscriptionComponent subscription;
 
     public HomePage(WebDriver driver) {
         super(driver);
+        this.subscription = new SubscriptionComponent(driver);
+    }
+    public SubscriptionComponent subscription() {
+        return subscription;
     }
 
     private final By continueButton         = By.cssSelector("a[data-qa='continue-button']");
@@ -16,6 +22,8 @@ public class HomePage extends BasePage {
     private final By contactUsLink          = By.cssSelector("a[href='/contact_us']");
     private final By testCasesLink          = By.cssSelector("a[href='/test_cases']");
     private final By productsLink           = By.cssSelector("a[href='/products']");
+    private final By cartLink               = By.cssSelector("a[href='/view_cart']");
+    private final By firstViewProductLink   = By.cssSelector(".features_items .product-image-wrapper a[href*='/product_details/']");
 
 
     public boolean isHomePageVisible() {
@@ -51,6 +59,16 @@ public class HomePage extends BasePage {
     public ProductsPage openProductsPage() {
         click(productsLink);
         return new ProductsPage(driver);
+    }
+
+    public CartPage openCartPage() {
+        click(cartLink);
+        return new CartPage(driver);
+    }
+
+    public ProductDetailsPage openFirstProductDetails() {
+        click(firstViewProductLink);
+        return new ProductDetailsPage(driver);
     }
 
 }
