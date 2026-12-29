@@ -1,8 +1,29 @@
 # **Automation Exercises – Selenium Automation Framework**
 
-A Java-based Test Automation Framework for automating UI and API test scenarios on the Automation Exercise website.
+A hybrid test automation framework for [automationexercise.com](https://www.automationexercise.com/) that combines **UI tests (Selenium)**, **API tests (REST Assured)**, and **UI + API integration tests**.
 
-The framework is designed using reusable components, Page Object Model (POM), data-driven testing, and automated reporting.
+It is built with the Page Object Model, runtime-generated test data, and Allure reporting, and runs automatically on GitHub Actions.
+
+---
+
+## Hybrid Approach
+
+UI tests that need an account create it through the API (fast and stable) and delete it afterwards, instead of clicking through the signup form each time.
+
+    API: create account  ->  UI: scenario under test  ->  API: delete account
+
+One integration test registers a user through the UI and then verifies, through the API, that the server stored the submitted data.
+
+---
+
+## Known Limitations
+
+- The API returns HTTP 200 even for errors, so the real status is read from the `responseCode` field in the body.
+- Ads on the site can intercept clicks. Ad requests are blocked for Chrome and Edge, but not for Firefox.
+- The "order placed" message disappears quickly, so the checkout test verifies the confirmation page instead.
+- Contact-form submissions and product reviews cannot be cleaned up, since there is no API for them.
+- Test Case 24 (invoice download) is not automated.
+- The pipeline is CI only. The project tests an external site, so there is nothing to deploy.
 
 ---
 
@@ -304,12 +325,6 @@ Open the **Actions** tab, select a run, and download the `allure-report` artifac
 
 ---
 
-## **Dependabot**
-
-Dependabot helps keep project dependencies up to date by automatically checking for outdated dependencies and suggesting updates through pull requests.
-
----
-
 ## **Test Reports**
 
 Test execution results are generated using **Allure Report**.
@@ -334,10 +349,11 @@ mvn allure:serve
 
 ---
 
+
 ## **Author**
 
 **Amr Abdallah**
 
 **GitHub:** AmrAbdalla74
 
-**Repository:** AutomationExcersies
+**Repository:** # AutomationExercise Hybrid Test Framework
