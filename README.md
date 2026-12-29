@@ -337,6 +337,8 @@ The reports provide a detailed overview of test execution, including test result
 
 ```bash
 mvn allure:serve
+
+
 ```
 
 **GitHub Actions:**
@@ -344,11 +346,16 @@ mvn allure:serve
 1. Open the repository's **Actions** tab.
 2. Select the desired workflow run.
 3. Navigate to the **Artifacts** section.
-4. Download the `allure-report` artifact.
+4. Download the `github-pages` artifact.
 5. Extract and open the generated report.
+
+The Allure Report is automatically generated and deployed to GitHub Pages after successful test execution.
 
 ---
 
+**Live Allure Report:**
+
+[View Allure Report](https://amrabdalla74.github.io/AutomationExercise-Hybrid-Framework/)
 
 ## **Author**
 
