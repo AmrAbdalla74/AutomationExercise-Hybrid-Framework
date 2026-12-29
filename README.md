@@ -331,6 +331,8 @@ Test execution results are generated using **Allure Report**.
 
 The reports provide a detailed overview of test execution, including test results, execution status, and failure screenshots.
 
+---
+
 ### Viewing Test Reports
 
 **Local Execution:**
@@ -356,6 +358,8 @@ The Allure Report is automatically generated and deployed to GitHub Pages after 
 **Live Allure Report:**
 
 [View Allure Report](https://amrabdalla74.github.io/AutomationExercise-Hybrid-Framework/)
+
+---
 
 ## **Author**
 
